@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wach Caro — Global Car Wash & Nano-Detailing Across 200 Countries</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            hydro: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              900: '#164e63',
+            },
+            obsidian: {
+              950: '#050811',
+              900: '#0b1120',
+              800: '#111827',
+              700: '#1e293b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent-primary: #06b6d4;
+      --accent-secondary: #3b82f6;
+      --accent-glow: rgba(6, 182, 212, 0.35);
+      --bg-deep: #050811;
+      --bg-card: #0f172a;
+      --text-main: #f8fafc;
+    }
+
+    /* Dynamic Interface Themes triggered by user click */
+    body.theme-hydro {
+      --accent-primary: #06b6d4;
+      --accent-secondary: #3b82f6;
+      --accent-glow: rgba(6, 182, 212, 0.38);
+      --bg-deep: #050811;
+      --bg-card: #0f172a;
+      --text-main: #f8fafc;
+    }
+    body.theme-magnet {
+      --accent-primary: #a855f7;
+      --accent-secondary: #ec4899;
+      --accent-glow: rgba(168, 85, 247, 0.4);
+      --bg-deep: #090514;
+      --bg-card: #150d27;
+      --text-main: #faf5ff;
+    }
+    body.theme-gold {
+      --accent-primary: #f59e0b;
+      --accent-secondary: #eab308;
+      --accent-glow: rgba(245, 158, 11, 0.38);
+      --bg-deep: #0c0a09;
+      --bg-card: #1c1917;
+      --text-main: #fefce8;
+    }
+    body.theme-emerald {
+      --accent-primary: #10b981;
+      --accent-secondary: #14b8a6;
+      --accent-glow: rgba(16, 185, 129, 0.38);
+      --bg-deep: #04100c;
+      --bg-card: #0b221b;
+      --text-main: #ecfdf5;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .accent-bg {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    }
+    .accent-text {
+      color: var(--accent-primary);
+    }
+    .accent-border {
+      border-color: var(--accent-primary);
+    }
+    .accent-shadow {
+      box-shadow: 0 10px 30px -5px var(--accent-glow);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Click Interface Transition Effects */
+    @keyframes foamWipe {
+      0% { transform: translateX(-105%) skewX(-12deg); opacity: 0.95; }
+      50% { transform: translateX(0%) skewX(-12deg); opacity: 1; }
+      100% { transform: translateX(105%) skewX(-12deg); opacity: 0.95; }
+    }
+    .animate-foam-wipe {
+      animation: foamWipe 0.75s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+
+    @keyframes viewFadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view-enter {
+      animation: viewFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .ken-burns-active {
+      animation: kenBurns 12s ease-in-out infinite;
+    }
+
+    /* Floating Water Droplets & Foam Bubbles */
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 0.55; }
+      100% { transform: translateY(-180px) scale(1.25); opacity: 0; }
+    }
+    .foam-bubble {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(6,182,212,0.15));
+      pointer-events: none;
+      animation: bubbleRise linear infinite;
+    }
+
+    /* Click Ripple Effect */
+    .click-ripple {
+      position: fixed;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.65s linear;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9999;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+  </style>
+</head>
+<body class="theme-hydro antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- Full-Screen Foam / Hydro Transition Overlay on Interface Click -->
+  <div id="transitionOverlay" class="fixed inset-0 z-[100] pointer-events-none hidden overflow-hidden">
+    <div id="transitionWave" class="w-[130%] h-full -ml-[15%] accent-bg flex items-center justify-center shadow-2xl">
+      <div class="text-white text-center px-6">
+        <i class="fa-solid fa-droplet text-5xl mb-3 animate-bounce"></i>
+        <p id="transitionLabel" class="font-display font-extrabold text-2xl tracking-wider uppercase">Hydro Wash Mode</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Mobile Side Nav Backdrop -->
+  <div id="sideNavBackdrop" onclick="toggleSideNav(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+
+  <!-- COLLAPSIBLE SIDE NAVIGATION DRAWER -->
+  <aside id="sideNav" class="fixed top-0 left-0 bottom-0 w-72 glass-panel border-r border-white/10 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group">
+          <div class="w-11 h-11 rounded-2xl accent-bg flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition-transform">
+            <i class="fa-solid fa-car-wash text-xl"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">WACH CARO</span>
+            <span class="text-[11px] uppercase tracking-widest accent-text font-semibold">200 Countries Live</span>
+          </div>
+        </button>
+        <button onclick="toggleSideNav(false)" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Active Country/City Quick Hub Card in Side Nav -->
+      <div class="p-4 mx-3 mt-4 rounded-2xl bg-white/5 border border-white/10">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+          <span>ACTIVE WASH HUB</span>
+          <span id="sideHubStatusBadge" class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> OPEN NOW
+          </span>
+        </div>
+        <div id="sideActiveLocation" class="font-bold text-sm text-white truncate">Dhaka, Bangladesh</div>
+        <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-xs">
+          <span id="sideHubBays" class="text-slate-300"><i class="fa-solid fa-gauge-high accent-text mr-1"></i> 6 Bays Free</span>
+          <button onclick="openLocationModal()" class="accent-text hover:underline font-semibold">Change City</button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Links -->
+      <nav class="p-3 mt-2 space-y-1 max-h-[calc(100vh-310px)] overflow-y-auto">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-white/10 text-white">
+          <i class="fa-solid fa-house w-5 text-center accent-text"></i>
+          <span>Home</span>
+        </button>
+
+        <button onclick="navigateTo('services')" data-nav="services" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+          <i class="fa-solid fa-spray-can-sparkles w-5 text-center accent-text"></i>
+          <span>Services & Tiers</span>
+        </button>
+
+        <button onclick="navigateTo('booking')" data-nav="booking" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+          <span class="flex items-center gap-3.5">
+            <i class="fa-solid fa-calendar-check w-5 text-center accent-text"></i>
+            <span>Book a Wash</span>
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full accent-bg text-white font-bold">LIVE</span>
+        </button>
+
+        <button onclick="navigateTo('blog')" data-nav="blog" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+          <span class="flex items-center gap-3.5">
+            <i class="fa-solid fa-newspaper w-5 text-center accent-text"></i>
+            <span>Blog</span>
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-white/10 text-slate-300">20</span>
+        </button>
+
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+          <i class="fa-solid fa-globe w-5 text-center accent-text"></i>
+          <span>About Us</span>
+        </button>
+
+        <!-- Collapsible "Pages" Submenu (Team, Our Portfolio, Shop) -->
+        <div class="pt-1">
+          <button onclick="togglePagesSubmenu()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+            <span class="flex items-center gap-3.5">
+              <i class="fa-solid fa-layer-group w-5 text-center accent-text"></i>
+              <span>Pages</span>
+            </span>
+            <i id="pagesChevron" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 rotate-180"></i>
+          </button>
+          <div id="pagesSubmenu" class="pl-6 pr-2 py-1 space-y-1">
+            <button onclick="navigateTo('team')" data-nav="team" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:bg-white/5 hover:text-white transition-all">
+              <i class="fa-solid fa-users-gear w-4 text-center accent-text"></i>
+              <span>Team</span>
+            </button>
+            <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:bg-white/5 hover:text-white transition-all">
+              <i class="fa-solid fa-images w-4 text-center accent-text"></i>
+              <span>Our Portfolio</span>
+            </button>
+            <button onclick="navigateTo('shop')" data-nav="shop" class="nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:bg-white/5 hover:text-white transition-all">
+              <span class="flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping w-4 text-center accent-text"></i>
+                <span>Shop</span>
+              </span>
+              <span id="sideCartBadge" class="px-1.5 py-0.5 rounded-full accent-bg text-white text-[10px]">0</span>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+          <i class="fa-solid fa-headset w-5 text-center accent-text"></i>
+          <span>Contact</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Side Nav Bottom: Interface Animation / Theme Switcher -->
+    <div class="p-4 border-t border-white/10 bg-black/20">
+      <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2 flex items-center justify-between">
+        <span>Interface Mode (Click)</span>
+        <i class="fa-solid fa-wand-magic-sparkles accent-text"></i>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <button onclick="switchInterfaceTheme('hydro', 'Hydro Cyan Mode')" title="Hydro Cyan" class="h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 border-2 border-white/80 hover:scale-105 transition-transform"></button>
+        <button onclick="switchInterfaceTheme('magnet', 'Magnet Nano Mode')" title="Magnet Purple" class="h-8 rounded-lg bg-gradient-to-tr from-purple-500 to-pink-600 border border-white/20 hover:scale-105 transition-transform"></button>
+        <button onclick="switchInterfaceTheme('gold', 'Gold Wax Mode')" title="Gold Luxury" class="h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-500 border border-white/20 hover:scale-105 transition-transform"></button>
+        <button onclick="switchInterfaceTheme('emerald', 'Eco-Wash Green Mode')" title="Eco Green" class="h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-500 border border-white/20 hover:scale-105 transition-transform"></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <div class="lg:pl-72 min-h-screen flex flex-col">
+
+    <!-- TOP STICKY HEADER BAR -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-white/10 px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <!-- Left: Mobile Drawer Button & Quick Search Trigger -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSideNav(true)" class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10">
+            <i class="fa-solid fa-bars-staggered text-lg"></i>
+          </button>
+
+          <!-- Global 200-Country / City Selector Pill -->
+          <button onclick="openLocationModal()" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+            <span class="w-7 h-7 rounded-xl accent-bg flex items-center justify-center text-white text-xs">
+              <i class="fa-solid fa-earth-americas"></i>
+            </span>
+            <div class="text-left">
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold leading-none">200 Countries • Select City</div>
+              <div id="headerLocationText" class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 mt-0.5">
+                <span>Dhaka, Bangladesh</span>
+                <i class="fa-solid fa-chevron-down text-[10px] accent-text group-hover:translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Center Quick Nav Pills (Desktop) -->
+        <div class="hidden xl:flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/10">
+          <button onclick="navigateTo('home')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">Home</button>
+          <button onclick="navigateTo('services')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">Services</button>
+          <button onclick="navigateTo('booking')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">Booking</button>
+          <button onclick="navigateTo('blog')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">Blog (20)</button>
+          <button onclick="navigateTo('shop')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">Shop</button>
+        </div>
+
+        <!-- Right: Interface Pulse Button, My Bookings & Cart -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="cycleInterfaceAnimation()" title="Click to morph interface animation & palette" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition">
+            <i class="fa-solid fa-sparkles accent-text"></i>
+            <span>Morph UI</span>
+          </button>
+
+          <button onclick="openBookingsDrawer()" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" title="My Bookings">
+            <i class="fa-solid fa-ticket"></i>
+            <span id="headerBookingsCount" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full accent-bg text-white text-[10px] font-bold flex items-center justify-center">1</span>
+          </button>
+
+          <button onclick="openCartDrawer()" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" title="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="headerCartCount" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full accent-bg text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button onclick="navigateTo('booking')" class="px-4 py-2.5 rounded-xl accent-bg text-white text-xs sm:text-sm font-bold shadow-lg hover:opacity-95 active:scale-95 transition">
+            Book Now
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DYNAMIC VIEWPORT -->
+    <main id="mainViewport" class="flex-1">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: HOME (8-Slide Hero, City Search, Tiers, Open/Close, FAQ) -->
+      <!-- ========================================================= -->
+      <section id="view-home" class="page-view view-enter">
+
+        <!-- 8-IMAGE CAR WASHING SCENE HERO SLIDER -->
+        <div class="relative w-full h-[540px] sm:h-[620px] overflow-hidden border-b border-white/10">
+          <!-- Slides Container -->
+          <div id="heroSlidesContainer" class="relative w-full h-full"></div>
+
+          <!-- Animated Foam/Water Bubbles Overlay -->
+          <div id="heroBubbles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+          <!-- Gradient Readability Scrim -->
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/30 pointer-events-none"></div>
+
+          <!-- Hero Foreground Content -->
+          <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-8 flex flex-col justify-center">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-white/15 text-xs font-semibold mb-4">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="slideBadgeText" class="accent-text uppercase tracking-wider">Scene 01 / 08 • Active Foam Cannon</span>
+              </div>
+
+              <h1 id="slideTitle" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-tight mb-4">
+                Ultra-Dense Snow Foam & Hydro-Jet Wash
+              </h1>
+
+              <p id="slideSubtitle" class="text-slate-300 text-sm sm:text-lg mb-7 leading-relaxed">
+                Operating across 200 countries with zero-scratch pH-neutral snow foam, deionized spot-free rinse, and nano-ceramic protection.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                <button onclick="navigateTo('booking')" class="px-6 py-3.5 rounded-2xl accent-bg text-white font-bold text-sm sm:text-base shadow-xl hover:scale-[1.02] active:scale-95 transition flex items-center gap-2">
+                  <span>Schedule Wash in <span id="heroBtnCity">Dhaka</span></span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="openLocationModal()" class="px-6 py-3.5 rounded-2xl glass-panel hover:bg-white/10 text-white font-semibold text-sm sm:text-base border border-white/15 transition flex items-center gap-2">
+                  <i class="fa-solid fa-magnifying-glass-location accent-text"></i>
+                  <span>Search 200 Countries</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slider Prev/Next & 8-Scene Thumbnail/Dot Controls -->
+          <div class="absolute bottom-5 left-0 right-0 z-20 px-4 sm:px-8">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+              <!-- 8 Slide Indicators -->
+              <div id="heroDots" class="flex items-center gap-2 flex-wrap justify-center"></div>
+
+              <!-- Prev / Play-Pause / Next -->
+              <div class="flex items-center gap-2">
+                <button onclick="prevSlide()" class="w-10 h-10 rounded-xl glass-panel hover:bg-white/15 text-white flex items-center justify-center border border-white/15 transition">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="autoplayToggleBtn" onclick="toggleSlideAutoplay()" class="px-3.5 h-10 rounded-xl glass-panel hover:bg-white/15 text-xs font-semibold text-white flex items-center gap-2 border border-white/15 transition">
+                  <i class="fa-solid fa-pause accent-text"></i>
+                  <span>Auto</span>
+                </button>
+                <button onclick="nextSlide()" class="w-10 h-10 rounded-xl glass-panel hover:bg-white/15 text-white flex items-center justify-center border border-white/15 transition">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GLOBAL 200-COUNTRY & CITY SEARCH ENGINE BAR -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 -mt-8 relative z-20">
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-white/15 shadow-2xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2">
+                  <i class="fa-solid fa-globe accent-text"></i>
+                  <span>Global 200-Country & City Hub Finder</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400">Select any of the 200 countries to filter cities, inspect live bay status, and lock local pricing.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                <i class="fa-solid fa-circle-check text-emerald-400"></i> 200 Countries Indexed
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <!-- Country Select / Search -->
+              <div class="md:col-span-4">
+                <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">1. Select Country (200)</label>
+                <div class="relative">
+                  <select id="homeCountrySelect" onchange="handleHomeCountryChange()" class="w-full bg-slate-900/90 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white font-medium focus:outline-none focus:border-cyan-400"></select>
+                </div>
+              </div>
+
+              <!-- City Filter Input / Select -->
+              <div class="md:col-span-5">
+                <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">2. Search or Pick City in Country</label>
+                <div class="relative">
+                  <i class="fa-solid fa-city absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                  <input id="homeCitySearchInput" type="text" oninput="filterHomeCities()" placeholder="Type city name..." class="w-full bg-slate-900/90 border border-white/15 rounded-2xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+                </div>
+              </div>
+
+              <!-- Quick Action Button -->
+              <div class="md:col-span-3 flex items-end">
+                <button onclick="navigateTo('booking')" class="w-full py-3 px-5 rounded-2xl accent-bg text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>Book Selected Hub</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic City Pills for Selected Country -->
+            <div class="mt-4 pt-4 border-t border-white/10">
+              <div class="text-xs text-slate-400 mb-2 flex items-center justify-between">
+                <span>Available Wach Caro Hubs in <strong id="selectedCountryLabel" class="text-white">Bangladesh</strong>:</span>
+                <span id="cityMatchCount" class="accent-text font-semibold">4 Cities</span>
+              </div>
+              <div id="homeCityPills" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 SIGNATURE WASH TIERS: SILVER, GOLD, MAGNET -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Precision Detailing Tiers</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Choose Your Wash Architecture</h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-3">Every tier uses 100% filtered RO water, biodegradable snow foam, and microfiber hand drying.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- SILVER TIER -->
+            <div class="glass-panel rounded-3xl p-7 border border-white/10 hover:border-slate-400/50 transition-all flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-slate-700/70 text-slate-200 text-xs font-bold uppercase tracking-wider">Silver Tier</span>
+                  <i class="fa-solid fa-shield-halved text-2xl text-slate-300 group-hover:scale-110 transition-transform"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-white">Silver Hydro Wash</h3>
+                <p class="text-slate-400 text-sm mt-1">Rapid exterior decontamination & interior refresh.</p>
+                <div class="my-6 flex items-baseline gap-1">
+                  <span class="font-display font-extrabold text-4xl text-white">$29</span>
+                  <span class="text-slate-400 text-xs">/ vehicle • 30 mins</span>
+                </div>
+                <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> pH-Neutral Snow Foam Pre-Soak</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> High-Pressure Wheel & Arch Flush</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Spot-Free Deionized Water Rinse</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Cabin Vacuum & Dash Dusting</li>
+                </ul>
+              </div>
+              <button onclick="selectTierAndBook('Silver')" class="w-full py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition">
+                Select Silver Package
+              </button>
+            </div>
+
+            <!-- GOLD TIER -->
+            <div class="glass-panel rounded-3xl p-7 border-2 border-amber-400/60 shadow-2xl relative flex flex-col justify-between group transform md:-translate-y-2">
+              <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-lg">
+                Most Popular
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">Gold Tier</span>
+                  <i class="fa-solid fa-crown text-2xl text-amber-400 group-hover:scale-110 transition-transform"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-white">Gold Royal Detail</h3>
+                <p class="text-slate-400 text-sm mt-1">Deep clay-bar purification, Carnauba glaze & steam cabin.</p>
+                <div class="my-6 flex items-baseline gap-1">
+                  <span class="font-display font-extrabold text-4xl text-amber-400">$69</span>
+                  <span class="text-slate-400 text-xs">/ vehicle • 75 mins</span>
+                </div>
+                <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Everything in Silver Hydro Wash</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Full Clay Bar Iron & Tar Removal</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Brazilian Carnauba Mirror Wax</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> 180°C Interior Steam Sanitization</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Leather Conditioning & Tire Satin</li>
+                </ul>
+              </div>
+              <button onclick="selectTierAndBook('Gold')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-extrabold text-sm shadow-lg hover:opacity-95 transition">
+                Select Gold Package
+              </button>
+            </div>
+
+            <!-- MAGNET TIER -->
+            <div class="glass-panel rounded-3xl p-7 border border-purple-500/40 hover:border-purple-400 transition-all flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold uppercase tracking-wider">Magnet Tier</span>
+                  <i class="fa-solid fa-magnet text-2xl text-purple-400 group-hover:scale-110 transition-transform"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-white">Magnet Nano-Shield</h3>
+                <p class="text-slate-400 text-sm mt-1">Flagship magnetic-ion ceramic armor & engine bay detail.</p>
+                <div class="my-6 flex items-baseline gap-1">
+                  <span class="font-display font-extrabold text-4xl text-purple-400">$129</span>
+                  <span class="text-slate-400 text-xs">/ vehicle • 150 mins</span>
+                </div>
+                <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-purple-400"></i> Everything in Gold Royal Detail</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-purple-400"></i> Magnetic SiO2 Hydrophobic Ceramic Coat</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-purple-400"></i> Underbody Chassis Salt & Mud Blast</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-purple-400"></i> Engine Bay Degrease & Satin Dress</li>
+                  <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-purple-400"></i> 12-Month Anti-Static Dust Repellent</li>
+                </ul>
+              </div>
+              <button onclick="selectTierAndBook('Magnet')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-sm shadow-lg hover:opacity-95 transition">
+                Select Magnet Package
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE OPEN / CLOSE HUB STATUS & OPERATING HOURS SECTION -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest accent-text">Live Facility Telemetry</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Open / Close Status & Hub Schedule</h2>
+              </div>
+
+              <!-- Interactive Open / Close Facility Simulator Switch -->
+              <div class="flex items-center gap-3 bg-white/5 p-2 rounded-2xl border border-white/10">
+                <span class="text-xs text-slate-300 font-semibold pl-2">Hub Gate Control:</span>
+                <button id="btnSetOpen" onclick="setHubOpenState(true)" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+                  OPEN (Active)
+                </button>
+                <button id="btnSetClosed" onclick="setHubOpenState(false)" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/10 transition">
+                  CLOSED (Night Mode)
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Open/Close Accordion Panels -->
+            <div class="mt-6 space-y-3" id="openCloseAccordion">
+              <!-- Panel 1 -->
+              <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+                <button onclick="toggleAccordion('oc-panel-1')" class="w-full px-5 py-4 flex items-center justify-between text-left">
+                  <div class="flex items-center gap-3">
+                    <span id="hubLiveDot" class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                    <span class="font-bold text-white text-sm sm:text-base">Standard & Express Bay Operating Hours (200 Countries)</span>
+                  </div>
+                  <i id="icon-oc-panel-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform rotate-180"></i>
+                </button>
+                <div id="oc-panel-1" class="px-5 pb-5 text-sm text-slate-300 border-t border-white/5 pt-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/5">
+                      <div class="text-xs text-slate-400">Monday – Friday</div>
+                      <div class="font-bold text-white mt-0.5">07:00 AM – 11:00 PM</div>
+                      <div class="text-xs text-emerald-400 mt-1">All 8 Automated & Hand Bays Open</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/5">
+                      <div class="text-xs text-slate-400">Saturday – Sunday</div>
+                      <div class="font-bold text-white mt-0.5">06:30 AM – 12:00 AM</div>
+                      <div class="text-xs text-emerald-400 mt-1">Peak Weekend Fleet & Detailing Shift</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/5">
+                      <div class="text-xs text-slate-400">24/7 Touchless Laser Tunnel</div>
+                      <div class="font-bold text-white mt-0.5">Open 24 Hours (QR Pass)</div>
+                      <div class="text-xs accent-text mt-1">Available for Silver & Gold Members</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2 -->
+              <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+                <button onclick="toggleAccordion('oc-panel-2')" class="w-full px-5 py-4 flex items-center justify-between text-left">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-door-closed accent-text"></i>
+                    <span class="font-bold text-white text-sm sm:text-base">Night Maintenance & Closed-Gate Protocols</span>
+                  </div>
+                  <i id="icon-oc-panel-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="oc-panel-2" class="hidden px-5 pb-5 text-sm text-slate-300 border-t border-white/5 pt-4">
+                  During scheduled closed hours (12:00 AM – 06:30 AM local hub time), physical detailing bays undergo RO water membrane backflushing and UV sterilization. You can still book any future time slot online 24/7, and Night-Pass holders can use the automated laser tunnel.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FREQUENTLY ASKED QUESTIONS (FAQ) SECTION -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 pb-20">
+          <div class="text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Got Questions?</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Frequently Asked Questions</h2>
+            <p class="text-slate-400 text-sm mt-2">Everything you need to know about Wach Caro's global wash standards, Magnet coating, and fleet bookings.</p>
+          </div>
+
+          <div id="faqContainer" class="space-y-3"></div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: SERVICES & TIER COMPARISON                        -->
+      <!-- ========================================================= -->
+      <section id="view-services" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Global Detailing Standards</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">8-Stage Hydro & Nano Services</h1>
+          </div>
+          <button onclick="navigateTo('booking')" class="px-6 py-3 rounded-2xl accent-bg text-white font-bold text-sm shadow-lg self-start">
+            Book Any Service <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14"></div>
+
+        <!-- Interactive Tier Feature Matrix -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 overflow-x-auto">
+          <h3 class="font-display font-bold text-xl text-white mb-6">Silver vs. Gold vs. Magnet Comparison</h3>
+          <table class="w-full text-left text-sm min-w-[600px]">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400">
+                <th class="pb-4 font-semibold">Treatment Stage</th>
+                <th class="pb-4 font-bold text-slate-200">Silver ($29)</th>
+                <th class="pb-4 font-bold text-amber-400">Gold ($69)</th>
+                <th class="pb-4 font-bold text-purple-400">Magnet ($129)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr><td class="py-3.5">pH-Neutral Snow Foam Cannon</td><td><i class="fa-solid fa-check text-emerald-400"></i></td><td><i class="fa-solid fa-check text-emerald-400"></i></td><td><i class="fa-solid fa-check text-emerald-400"></i></td></tr>
+              <tr><td class="py-3.5">Deionized Spot-Free Rinse</td><td><i class="fa-solid fa-check text-emerald-400"></i></td><td><i class="fa-solid fa-check text-emerald-400"></i></td><td><i class="fa-solid fa-check text-emerald-400"></i></td></tr>
+              <tr><td class="py-3.5">Interior Vacuum & Microfiber Wipe</td><td><i class="fa-solid fa-check text-emerald-400"></i></td><td><i class="fa-solid fa-check text-emerald-400"></i></td><td><i class="fa-solid fa-check text-emerald-400"></i></td></tr>
+              <tr><td class="py-3.5">Clay Bar Decontamination & Carnauba Wax</td><td><i class="fa-solid fa-minus text-slate-600"></i></td><td><i class="fa-solid fa-check text-amber-400"></i></td><td><i class="fa-solid fa-check text-purple-400"></i></td></tr>
+              <tr><td class="py-3.5">180°C Dry-Vapor Steam Sanitization</td><td><i class="fa-solid fa-minus text-slate-600"></i></td><td><i class="fa-solid fa-check text-amber-400"></i></td><td><i class="fa-solid fa-check text-purple-400"></i></td></tr>
+              <tr><td class="py-3.5">Magnetic SiO2 Ceramic Hydro-Shield</td><td><i class="fa-solid fa-minus text-slate-600"></i></td><td><i class="fa-solid fa-minus text-slate-600"></i></td><td><i class="fa-solid fa-check text-purple-400"></i></td></tr>
+              <tr><td class="py-3.5">Underbody & Engine Bay Restoration</td><td><i class="fa-solid fa-minus text-slate-600"></i></td><td><i class="fa-solid fa-minus text-slate-600"></i></td><td><i class="fa-solid fa-check text-purple-400"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: INTERACTIVE BOOKING SECTION FORM                  -->
+      <!-- ========================================================= -->
+      <section id="view-booking" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest accent-text">Instant Bay Reservation</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Book Your Car Wash</h1>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">Select from 200 countries, pick your city hub, date & time, vehicle count, and Silver, Gold, or Magnet package.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Booking Form -->
+          <form id="bookingForm" onsubmit="submitBookingForm(event)" class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Country (200) -->
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Country (200 Available)</label>
+                <select id="bookCountry" onchange="syncBookingCities()" required class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+              </div>
+
+              <!-- City (Country-Based) -->
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">City Hub</label>
+                <select id="bookCity" onchange="updateBookingSummary()" required class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+              </div>
+            </div>
+
+            <!-- Wash Package Type: Silver, Gold, Magnet -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Select Package Type (3 Tiers)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="washType" value="Silver" onchange="updateBookingSummary()" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/15 peer-checked:border-cyan-400 peer-checked:bg-cyan-500/10 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-white">Silver</span>
+                      <span class="text-sm font-extrabold accent-text">$29</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Snow Foam + Rinse + Vac</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="washType" value="Gold" onchange="updateBookingSummary()" class="peer sr-only" checked />
+                  <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/15 peer-checked:border-amber-400 peer-checked:bg-amber-500/10 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-amber-300">Gold</span>
+                      <span class="text-sm font-extrabold text-amber-400">$69</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Clay + Wax + Steam Cabin</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="washType" value="Magnet" onchange="updateBookingSummary()" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/15 peer-checked:border-purple-400 peer-checked:bg-purple-500/10 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-purple-300">Magnet</span>
+                      <span class="text-sm font-extrabold text-purple-400">$129</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Magnetic Ceramic + Engine</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Date, Time Slot & Vehicle Count -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Preferred Date</label>
+                <input id="bookDate" type="date" onchange="updateBookingSummary()" required class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Time Slot</label>
+                <select id="bookTime" onchange="updateBookingSummary()" required class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+                  <option value="08:00 AM">08:00 AM (Morning Express)</option>
+                  <option value="10:30 AM" selected>10:30 AM (Peak Hydro)</option>
+                  <option value="01:00 PM">01:00 PM (Afternoon Bay)</option>
+                  <option value="04:00 PM">04:00 PM (Golden Hour)</option>
+                  <option value="07:30 PM">07:30 PM (Evening Neon)</option>
+                  <option value="10:00 PM">10:00 PM (Night Owl Pass)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Vehicle Count (1–25)</label>
+                <div class="flex items-center bg-slate-900 border border-white/15 rounded-2xl overflow-hidden">
+                  <button type="button" onclick="adjustVehicleCount(-1)" class="px-4 py-3 text-slate-300 hover:bg-white/10 font-bold">-</button>
+                  <input id="bookCount" type="number" min="1" max="25" value="1" oninput="updateBookingSummary()" required class="w-full bg-transparent text-center text-sm font-bold text-white focus:outline-none" />
+                  <button type="button" onclick="adjustVehicleCount(1)" class="px-4 py-3 text-slate-300 hover:bg-white/10 font-bold">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Name & Contact -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Full Name</label>
+                <input id="bookName" type="text" placeholder="e.g. Tariq Rahman" required class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Phone or Email</label>
+                <input id="bookContact" type="text" placeholder="+880 1700-000000 or email" required class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-2xl accent-bg text-white font-extrabold text-base shadow-xl hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Confirm Wash Reservation</span>
+            </button>
+          </form>
+
+          <!-- Live Receipt / Estimator Card -->
+          <div class="lg:col-span-4">
+            <div class="glass-panel rounded-3xl p-6 border border-white/15 sticky top-24">
+              <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <span class="font-display font-bold text-lg text-white">Booking Summary</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Bay Ready</span>
+              </div>
+
+              <div class="space-y-3.5 py-5 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Location</span>
+                  <span id="sumLocation" class="font-semibold text-white text-right">Dhaka, Bangladesh</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Package Tier</span>
+                  <span id="sumTier" class="font-bold text-amber-400">Gold ($69)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Date & Time</span>
+                  <span id="sumDateTime" class="font-semibold text-white">Tomorrow • 10:30 AM</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Vehicle Count</span>
+                  <span id="sumCount" class="font-semibold text-white">1 Vehicle</span>
+                </div>
+                <div id="sumDiscountRow" class="hidden flex justify-between text-emerald-400">
+                  <span>Multi-Car Fleet Discount (10%)</span>
+                  <span id="sumDiscount">-$0</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-baseline justify-between">
+                <span class="text-slate-300 font-semibold">Total Estimate</span>
+                <span id="sumTotal" class="font-display font-extrabold text-3xl accent-text">$69.00</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2">Includes spot-free RO water, eco-foam, and digital QR gate entry.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: BLOG (20 FULL AUTOMOTIVE & CAR WASH POSTS)        -->
+      <!-- ========================================================= -->
+      <section id="view-blog" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Wach Caro Journal • 20 Articles</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Auto Detailing & Hydro Science Blog</h1>
+          </div>
+          <div class="w-full md:w-72">
+            <input id="blogSearchInput" type="text" oninput="renderBlogPosts()" placeholder="Search 20 articles..." class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="blogCategoryPills" class="flex flex-wrap gap-2 mb-8"></div>
+
+        <!-- 20 Blog Posts Grid -->
+        <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: ABOUT US                                          -->
+      <!-- ========================================================= -->
+      <section id="view-about" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">About Wach Caro</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2 leading-tight">
+              Reinventing Car Care Across 200 Countries
+            </h1>
+            <p class="text-slate-300 text-base mt-4 leading-relaxed">
+              Founded in 2016 with a single closed-loop hydro bay, Wach Caro has grown into the world’s most connected vehicle hygiene network—spanning 200 countries and over 1,450 smart detailing hubs.
+            </p>
+            <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+              Our proprietary Magnetic SiO2 Ion Shield and 94% closed-loop water reclamation system deliver a mirror finish while saving over 180 liters of freshwater per wash.
+            </p>
+
+            <div class="grid grid-cols-3 gap-4 mt-8">
+              <div class="glass-panel p-4 rounded-2xl border border-white/10">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl accent-text">200</div>
+                <div class="text-xs text-slate-400 mt-1">Countries Active</div>
+              </div>
+              <div class="glass-panel p-4 rounded-2xl border border-white/10">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">1,450+</div>
+                <div class="text-xs text-slate-400 mt-1">Smart Wash Hubs</div>
+              </div>
+              <div class="glass-panel p-4 rounded-2xl border border-white/10">
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">94%</div>
+                <div class="text-xs text-slate-400 mt-1">Water Recycled</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl h-[380px]">
+            <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80" alt="Wach Caro Detailing Facility" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 glass-panel p-4 rounded-2xl">
+              <div class="text-xs accent-text font-bold uppercase">Zero-Scratch Guarantee</div>
+              <div class="text-sm text-white font-semibold">Every Wach Caro bay uses laser contour mapping and soft-touch microfiber hydraulics.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 6: PAGES -> TEAM                                     -->
+      <!-- ========================================================= -->
+      <section id="view-team" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest accent-text">Master Detailers & Engineers</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Meet the Wach Caro Team</h1>
+          <p class="text-slate-400 text-sm mt-2">Certified ceramic specialists, hydro-chemists, and regional directors across our global hubs.</p>
+        </div>
+        <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 7: PAGES -> OUR PORTFOLIO                            -->
+      <!-- ========================================================= -->
+      <section id="view-portfolio" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Mirror Finish Gallery</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Our Restoration Portfolio</h1>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterPortfolio('All')" class="port-filter px-4 py-2 rounded-xl text-xs font-bold accent-bg text-white">All Builds</button>
+            <button onclick="filterPortfolio('Magnet Ceramic')" class="port-filter px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">Magnet Ceramic</button>
+            <button onclick="filterPortfolio('Gold Detail')" class="port-filter px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">Gold Detail</button>
+            <button onclick="filterPortfolio('Off-Road Mud')" class="port-filter px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">Off-Road Mud</button>
+          </div>
+        </div>
+        <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 8: PAGES -> SHOP (PRO CAR CARE STORE)                -->
+      <!-- ========================================================= -->
+      <section id="view-shop" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Wach Caro Store</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Pro Detailing Chemicals & Gear</h1>
+          </div>
+          <button onclick="openCartDrawer()" class="px-5 py-3 rounded-2xl accent-bg text-white font-bold text-sm shadow-lg flex items-center gap-2 self-start">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>View Cart (<span id="shopPageCartCount">0</span>)</span>
+          </button>
+        </div>
+        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 9: CONTACT SECTION                                   -->
+      <!-- ========================================================= -->
+      <section id="view-contact" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest accent-text">24/7 Global Support</span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Contact Wach Caro</h1>
+              <p class="text-slate-400 text-sm mt-2">Need fleet partnerships, franchise licensing in your country, or booking assistance? Reach our global desk anytime.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl accent-bg flex items-center justify-center text-white shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm">Global Command & Active Hub</div>
+                  <div id="contactActiveHub" class="text-xs text-slate-400 mt-0.5">Gulshan Avenue Hub, Dhaka, Bangladesh (200-Country Network)</div>
+                </div>
+              </div>
+
+              <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl accent-bg flex items-center justify-center text-white shrink-0">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm">24/7 Dispatch Hotline</div>
+                  <div class="text-xs text-slate-400 mt-0.5">+1 (800) 555-WASH • support@wachcaro.global</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="submitContactForm(event)" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
+            <h3 class="font-display font-bold text-xl text-white">Send Direct Message</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" required placeholder="Your Name" class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              <input type="email" required placeholder="Email Address" class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+            <select class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option>General Car Wash Inquiry</option>
+              <option>Corporate Fleet Account (10+ Vehicles)</option>
+              <option>Open a Wach Caro Franchise in My Country</option>
+              <option>Magnet Ceramic Warranty Claim</option>
+            </select>
+            <textarea rows="4" required placeholder="How can our detailing specialists assist you?" class="w-full bg-slate-900 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+            <button type="submit" class="px-6 py-3.5 rounded-2xl accent-bg text-white font-bold text-sm shadow-lg hover:opacity-95 transition">
+              Transmit Message <i class="fa-solid fa-paper-plane ml-1.5"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-black/40 py-10 px-4 sm:px-8 mt-12">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center text-white">
+            <i class="fa-solid fa-car-wash"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-white text-base">WACH CARO GLOBAL</div>
+            <div class="text-xs text-slate-400">200 Countries • Silver, Gold & Magnet Nano-Detailing</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 text-xs text-slate-400">
+          <button onclick="navigateTo('home')" class="hover:text-white">Home</button>
+          <button onclick="navigateTo('services')" class="hover:text-white">Services</button>
+          <button onclick="navigateTo('booking')" class="hover:text-white">Booking</button>
+          <button onclick="navigateTo('blog')" class="hover:text-white">Blog (20)</button>
+          <button onclick="navigateTo('team')" class="hover:text-white">Team</button>
+          <button onclick="navigateTo('portfolio')" class="hover:text-white">Portfolio</button>
+          <button onclick="navigateTo('shop')" class="hover:text-white">Shop</button>
+          <button onclick="navigateTo('contact')" class="hover:text-white">Contact</button>
+        </div>
+        <div class="text-xs text-slate-500">© 2026 Wach Caro International. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: 200-COUNTRY & CITY SEARCH MODAL                  -->
+  <!-- ========================================================= -->
+  <div id="locationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-7 border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-white">Select Country (200) & City Hub</h3>
+          <p class="text-xs text-slate-400">Search any country or city worldwide to switch your active wash station.</p>
+        </div>
+        <button onclick="closeLocationModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-slate-400 font-semibold mb-1.5">Filter 200 Countries</label>
+          <input id="modalCountryFilter" type="text" oninput="filterModalCountries()" placeholder="Search country (e.g. Japan, USA, UK)..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <div id="modalCountryList" class="mt-2 max-h-56 overflow-y-auto space-y-1 pr-1"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 font-semibold mb-1.5">Cities in <span id="modalSelectedCountryName" class="text-white">Bangladesh</span></label>
+          <input id="modalCityFilter" type="text" oninput="renderModalCities()" placeholder="Filter cities..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <div id="modalCityList" class="mt-2 max-h-56 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: BLOG ARTICLE READER MODAL                        -->
+  <!-- ========================================================= -->
+  <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <span id="blogModalCategory" class="px-3 py-1 rounded-full accent-bg text-white text-xs font-bold">Hydro Tech</span>
+        <button onclick="closeBlogModal()" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <img id="blogModalImg" src="" alt="" class="w-full h-56 object-cover rounded-2xl mb-5" />
+      <h2 id="blogModalTitle" class="font-display font-extrabold text-2xl text-white mb-2"></h2>
+      <div id="blogModalMeta" class="text-xs text-slate-400 mb-5"></div>
+      <div id="blogModalBody" class="text-sm text-slate-300 space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DRAWER: SHOPPING CART & MY BOOKINGS                       -->
+  <!-- ========================================================= -->
+  <div id="rightDrawer" class="fixed inset-y-0 right-0 w-full max-w-md glass-panel border-l border-white/15 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <h3 id="rightDrawerTitle" class="font-display font-extrabold text-xl text-white">Your Cart</h3>
+        <button onclick="closeRightDrawer()" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="rightDrawerBody" class="mt-4 space-y-3 max-h-[calc(100vh-200px)] overflow-y-auto pr-1"></div>
+    </div>
+    <div id="rightDrawerFooter" class="pt-4 border-t border-white/10"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // -------------------------------------------------------------
+    // 1. 200-COUNTRY & CITY DATABASE (ALL 200 COUNTRIES INDEXED)
+    // -------------------------------------------------------------
+    const RAW_200_COUNTRIES = [
+      ["Afghanistan", ["Kabul", "Herat", "Kandahar", "Mazar-i-Sharif"]],
+      ["Albania", ["Tirana", "Durres", "Vlore", "Shkoder"]],
+      ["Algeria", ["Algiers", "Oran", "Constantine", "Annaba"]],
+      ["Andorra", ["Andorra la Vella", "Escaldes-Engordany", "Encamp"]],
+      ["Angola", ["Luanda", "Huambo", "Lobito", "Benguela"]],
+      ["Antigua and Barbuda", ["St. John's", "All Saints", "Liberta"]],
+      ["Argentina", ["Buenos Aires", "Cordoba", "Rosario", "Mendoza"]],
+      ["Armenia", ["Yerevan", "Gyumri", "Vanadzor"]],
+      ["Australia", ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]],
+      ["Austria", ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck"]],
+      ["Azerbaijan", ["Baku", "Ganja", "Sumqayit"]],
+      ["Bahamas", ["Nassau", "Freeport", "West End"]],
+      ["Bahrain", ["Manama", "Riffa", "Muharraq"]],
+      ["Bangladesh", ["Dhaka", "Chittagong", "Magura", "Sylhet", "Khulna", "Rajshahi"]],
+      ["Barbados", ["Bridgetown", "Speightstown", "Oistins"]],
+      ["Belarus", ["Minsk", "Gomel", "Mogilev", "Vitebsk"]],
+      ["Belgium", ["Brussels", "Antwerp", "Ghent", "Bruges"]],
+      ["Belize", ["Belize City", "Belmopan", "San Ignacio"]],
+      ["Benin", ["Cotonou", "Porto-Novo", "Parakou"]],
+      ["Bhutan", ["Thimphu", "Phuntsholing", "Paro"]],
+      ["Bolivia", ["La Paz", "Santa Cruz", "Cochabamba"]],
+      ["Bosnia and Herzegovina", ["Sarajevo", "Banja Luka", "Mostar"]],
+      ["Botswana", ["Gaborone", "Francistown", "Maun"]],
+      ["Brazil", ["Sao Paulo", "Rio de Janeiro", "Brasilia", "Curitiba", "Salvador"]],
+      ["Brunei", ["Bandar Seri Begawan", "Kuala Belait", "Seria"]],
+      ["Bulgaria", ["Sofia", "Plovdiv", "Varna", "Burgas"]],
+      ["Burkina Faso", ["Ouagadougou", "Bobo-Dioulasso", "Koudougou"]],
+      ["Burundi", ["Bujumbura", "Gitega", "Ngozi"]],
+      ["Cabo Verde", ["Praia", "Mindelo", "Santa Maria"]],
+      ["Cambodia", ["Phnom Penh", "Siem Reap", "Battambang"]],
+      ["Cameroon", ["Douala", "Yaounde", "Garoua"]],
+      ["Canada", ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"]],
+      ["Central African Republic", ["Bangui", "Bimbo", "Berberati"]],
+      ["Chad", ["N'Djamena", "Moundou", "Sarh"]],
+      ["Chile", ["Santiago", "Valparaiso", "Concepcion"]],
+      ["China", ["Shanghai", "Beijing", "Shenzhen", "Guangzhou", "Chengdu"]],
+      ["Colombia", ["Bogota", "Medellin", "Cali", "Barranquilla"]],
+      ["Comoros", ["Moroni", "Mutsamudu", "Fomboni"]],
+      ["Congo (DRC)", ["Kinshasa", "Lubumbashi", "Mbuji-Mayi"]],
+      ["Congo (Republic)", ["Brazzaville", "Pointe-Noire", "Dolisie"]],
+      ["Costa Rica", ["San Jose", "Alajuela", "Cartago"]],
+      ["Croatia", ["Zagreb", "Split", "Rijeka", "Dubrovnik"]],
+      ["Cuba", ["Havana", "Santiago de Cuba", "Camaguey"]],
+      ["Cyprus", ["Nicosia", "Limassol", "Larnaca"]],
+      ["Czech Republic", ["Prague", "Brno", "Ostrava", "Plzen"]],
+      ["Denmark", ["Copenhagen", "Aarhus", "Odense", "Aalborg"]],
+      ["Djibouti", ["Djibouti City", "Ali Sabieh", "Tadjourah"]],
+      ["Dominica", ["Roseau", "Portsmouth", "Marigot"]],
+      ["Dominican Republic", ["Santo Domingo", "Santiago", "La Romana"]],
+      ["Ecuador", ["Quito", "Guayaquil", "Cuenca"]],
+      ["Egypt", ["Cairo", "Alexandria", "Giza", "Luxor"]],
+      ["El Salvador", ["San Salvador", "Santa Ana", "San Miguel"]],
+      ["Equatorial Guinea", ["Malabo", "Bata", "Ebebiyin"]],
+      ["Eritrea", ["Asmara", "Keren", "Massawa"]],
+      ["Estonia", ["Tallinn", "Tartu", "Narva"]],
+      ["Eswatini", ["Mbabane", "Manzini", "Lobamba"]],
+      ["Ethiopia", ["Addis Ababa", "Dire Dawa", "Mekelle"]],
+      ["Fiji", ["Suva", "Nadi", "Lautoka"]],
+      ["Finland", ["Helsinki", "Espoo", "Tampere", "Turku"]],
+      ["France", ["Paris", "Lyon", "Marseille", "Nice", "Bordeaux"]],
+      ["Gabon", ["Libreville", "Port-Gentil", "Franceville"]],
+      ["Gambia", ["Banjul", "Serekunda", "Brikama"]],
+      ["Georgia", ["Tbilisi", "Batumi", "Kutaisi"]],
+      ["Germany", ["Berlin", "Munich", "Hamburg", "Frankfurt", "Stuttgart"]],
+      ["Ghana", ["Accra", "Kumasi", "Tamale"]],
+      ["Greece", ["Athens", "Thessaloniki", "Patras", "Heraklion"]],
+      ["Grenada", ["St. George's", "Gouyave", "Grenville"]],
+      ["Guatemala", ["Guatemala City", "Quetzaltenango", "Antigua"]],
+      ["Guinea", ["Conakry", "Nzerekore", "Kankan"]],
+      ["Guinea-Bissau", ["Bissau", "Bafata", "Gabu"]],
+      ["Guyana", ["Georgetown", "Linden", "New Amsterdam"]],
+      ["Haiti", ["Port-au-Prince", "Cap-Haitien", "Gonaives"]],
+      ["Honduras", ["Tegucigalpa", "San Pedro Sula", "La Ceiba"]],
+      ["Hong Kong", ["Central", "Kowloon", "Tsuen Wan", "Sha Tin"]],
+      ["Hungary", ["Budapest", "Debrecen", "Szeged"]],
+      ["Iceland", ["Reykjavik", "Kopavogur", "Akureyri"]],
+      ["India", ["Mumbai", "New Delhi", "Bengaluru", "Hyderabad", "Kolkata", "Chennai"]],
+      ["Indonesia", ["Jakarta", "Surabaya", "Bandung", "Bali"]],
+      ["Iran", ["Tehran", "Mashhad", "Isfahan", "Shiraz"]],
+      ["Iraq", ["Baghdad", "Basra", "Erbil", "Mosul"]],
+      ["Ireland", ["Dublin", "Cork", "Galway", "Limerick"]],
+      ["Israel", ["Tel Aviv", "Jerusalem", "Haifa"]],
+      ["Italy", ["Milan", "Rome", "Turin", "Naples", "Florence"]],
+      ["Ivory Coast", ["Abidjan", "Yamoussoukro", "Bouake"]],
+      ["Jamaica", ["Kingston", "Montego Bay", "Spanish Town"]],
+      ["Japan", ["Tokyo", "Osaka", "Yokohama", "Nagoya", "Kyoto"]],
+      ["Jordan", ["Amman", "Zarqa", "Irbid", "Aqaba"]],
+      ["Kazakhstan", ["Almaty", "Astana", "Shymkent"]],
+      ["Kenya", ["Nairobi", "Mombasa", "Kisumu"]],
+      ["Kiribati", ["Tarawa", "Betio", "Bikenibeu"]],
+      ["Kosovo", ["Pristina", "Prizren", "Peja"]],
+      ["Kuwait", ["Kuwait City", "Al Ahmadi", "Hawalli"]],
+      ["Kyrgyzstan", ["Bishkek", "Osh", "Jalal-Abad"]],
+      ["Laos", ["Vientiane", "Luang Prabang", "Pakse"]],
+      ["Latvia", ["Riga", "Daugavpils", "Liepaja"]],
+      ["Lebanon", ["Beirut", "Tripoli", "Sidon"]],
+      ["Lesotho", ["Maseru", "Teyateyaneng", "Mafeteng"]],
+      ["Liberia", ["Monrovia", "Gbarnga", "Buchanan"]],
+      ["Libya", ["Tripoli", "Benghazi", "Misrata"]],
+      ["Liechtenstein", ["Vaduz", "Schaan", "Triesen"]],
+      ["Lithuania", ["Vilnius", "Kaunas", "Klaipeda"]],
+      ["Luxembourg", ["Luxembourg City", "Esch-sur-Alzette", "Differdange"]],
+      ["Macau", ["Macau Peninsula", "Taipa", "Cotai"]],
+      ["Madagascar", ["Antananarivo", "Toamasina", "Antsirabe"]],
+      ["Malawi", ["Lilongwe", "Blantyre", "Mzuzu"]],
+      ["Malaysia", ["Kuala Lumpur", "George Town", "Johor Bahru", "Malacca"]],
+      ["Maldives", ["Male", "Addu City", "Fuvahmulah"]],
+      ["Mali", ["Bamako", "Sikasso", "Mopti"]],
+      ["Malta", ["Valletta", "Birkirkara", "Sliema"]],
+      ["Marshall Islands", ["Majuro", "Ebeye", "Arno"]],
+      ["Mauritania", ["Nouakchott", "Nouadhibou", "Kiffa"]],
+      ["Mauritius", ["Port Louis", "Beau Bassin", "Vacoas"]],
+      ["Mexico", ["Mexico City", "Guadalajara", "Monterrey", "Cancun"]],
+      ["Micronesia", ["Palikir", "Weno", "Colonia"]],
+      ["Moldova", ["Chisinau", "Tiraspol", "Balti"]],
+      ["Monaco", ["Monte Carlo", "La Condamine", "Fontvieille"]],
+      ["Mongolia", ["Ulaanbaatar", "Erdenet", "Darkhan"]],
+      ["Montenegro", ["Podgorica", "Niksic", "Budva"]],
+      ["Morocco", ["Casablanca", "Rabat", "Marrakech", "Tangier"]],
+      ["Mozambique", ["Maputo", "Matola", "Beira"]],
+      ["Myanmar", ["Yangon", "Mandalay", "Naypyidaw"]],
+      ["Namibia", ["Windhoek", "Walvis Bay", "Swakopmund"]],
+      ["Nauru", ["Yaren", "Denigomodu", "Meneng"]],
+      ["Nepal", ["Kathmandu", "Pokhara", "Lalitpur"]],
+      ["Netherlands", ["Amsterdam", "Rotterdam", "The Hague", "Utrecht"]],
+      ["New Zealand", ["Auckland", "Wellington", "Christchurch"]],
+      ["Nicaragua", ["Managua", "Leon", "Granada"]],
+      ["Niger", ["Niamey", "Zinder", "Maradi"]],
+      ["Nigeria", ["Lagos", "Abuja", "Kano", "Port Harcourt"]],
+      ["North Korea", ["Pyongyang", "Hamhung", "Chongjin"]],
+      ["North Macedonia", ["Skopje", "Bitola", "Kumanovo"]],
+      ["Norway", ["Oslo", "Bergen", "Trondheim", "Stavanger"]],
+      ["Oman", ["Muscat", "Salalah", "Sohar"]],
+      ["Pakistan", ["Karachi", "Lahore", "Islamabad", "Rawalpindi"]],
+      ["Palau", ["Ngerulmud", "Koror", "Airai"]],
+      ["Palestine", ["Ramallah", "Gaza City", "Hebron", "Nablus"]],
+      ["Panama", ["Panama City", "Colon", "David"]],
+      ["Papua New Guinea", ["Port Moresby", "Lae", "Mount Hagen"]],
+      ["Paraguay", ["Asuncion", "Ciudad del Este", "San Lorenzo"]],
+      ["Peru", ["Lima", "Arequipa", "Cusco", "Trujillo"]],
+      ["Philippines", ["Manila", "Cebu City", "Davao City", "Quezon City"]],
+      ["Poland", ["Warsaw", "Krakow", "Wroclaw", "Gdansk"]],
+      ["Portugal", ["Lisbon", "Porto", "Braga", "Faro"]],
+      ["Puerto Rico", ["San Juan", "Bayamon", "Ponce"]],
+      ["Qatar", ["Doha", "Al Rayyan", "Al Wakrah"]],
+      ["Romania", ["Bucharest", "Cluj-Napoca", "Timisoara", "Iasi"]],
+      ["Russia", ["Moscow", "Saint Petersburg", "Novosibirsk", "Kazan"]],
+      ["Rwanda", ["Kigali", "Butare", "Gisenyi"]],
+      ["Saint Kitts and Nevis", ["Basseterre", "Charlestown"]],
+      ["Saint Lucia", ["Castries", "Vieux Fort", "Gros Islet"]],
+      ["Saint Vincent", ["Kingstown", "Georgetown", "Barrouallie"]],
+      ["Samoa", ["Apia", "Vaitele", "Faleula"]],
+      ["San Marino", ["San Marino City", "Serravalle", "Borgo Maggiore"]],
+      ["Sao Tome and Principe", ["Sao Tome", "Santo Antonio"]],
+      ["Saudi Arabia", ["Riyadh", "Jeddah", "Dammam", "Mecca"]],
+      ["Senegal", ["Dakar", "Thies", "Saint-Louis"]],
+      ["Serbia", ["Belgrade", "Novi Sad", "Nis"]],
+      ["Seychelles", ["Victoria", "Anse Boileau", "Beau Vallon"]],
+      ["Sierra Leone", ["Freetown", "Bo", "Kenema"]],
+      ["Singapore", ["Marina Bay", "Orchard", "Jurong East", "Tampines"]],
+      ["Slovakia", ["Bratislava", "Kosice", "Presov"]],
+      ["Slovenia", ["Ljubljana", "Maribor", "Celje"]],
+      ["Solomon Islands", ["Honiara", "Gizo", "Auki"]],
+      ["Somalia", ["Mogadishu", "Hargeisa", "Bosaso"]],
+      ["South Africa", ["Johannesburg", "Cape Town", "Durban", "Pretoria"]],
+      ["South Korea", ["Seoul", "Busan", "Incheon", "Daegu"]],
+      ["South Sudan", ["Juba", "Wau", "Malakal"]],
+      ["Spain", ["Madrid", "Barcelona", "Valencia", "Seville"]],
+      ["Sri Lanka", ["Colombo", "Kandy", "Galle"]],
+      ["Sudan", ["Khartoum", "Omdurman", "Port Sudan"]],
+      ["Suriname", ["Paramaribo", "Lelydorp", "Nieuw Nickerie"]],
+      ["Sweden", ["Stockholm", "Gothenburg", "Malmo", "Uppsala"]],
+      ["Switzerland", ["Zurich", "Geneva", "Basel", "Bern"]],
+      ["Syria", ["Damascus", "Aleppo", "Homs"]],
+      ["Taiwan", ["Taipei", "Kaohsiung", "Taichung", "Tainan"]],
+      ["Tajikistan", ["Dushanbe", "Khujand", "Bokhtar"]],
+      ["Tanzania", ["Dar es Salaam", "Dodoma", "Mwanza", "Arusha"]],
+      ["Thailand", ["Bangkok", "Chiang Mai", "Phuket", "Pattaya"]],
+      ["Timor-Leste", ["Dili", "Baucau", "Maliana"]],
+      ["Togo", ["Lome", "Sokode", "Kara"]],
+      ["Tonga", ["Nuku'alofa", "Neiafu", "Haveluloto"]],
+      ["Trinidad and Tobago", ["Port of Spain", "San Fernando", "Chaguanas"]],
+      ["Tunisia", ["Tunis", "Sfax", "Sousse"]],
+      ["Turkey", ["Istanbul", "Ankara", "Izmir", "Antalya"]],
+      ["Turkmenistan", ["Ashgabat", "Turkmenabat", "Dashoguz"]],
+      ["Tuvalu", ["Funafuti", "Savave", "Tanrake"]],
+      ["Uganda", ["Kampala", "Entebbe", "Gulu"]],
+      ["Ukraine", ["Kyiv", "Lviv", "Odesa", "Kharkiv"]],
+      ["United Arab Emirates", ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"]],
+      ["United Kingdom", ["London", "Manchester", "Birmingham", "Edinburgh", "Leeds"]],
+      ["United States", ["New York", "Los Angeles", "Miami", "Chicago", "Austin", "Seattle"]],
+      ["Uruguay", ["Montevideo", "Salto", "Punta del Este"]],
+      ["Uzbekistan", ["Tashkent", "Samarkand", "Bukhara"]],
+      ["Vanuatu", ["Port Vila", "Luganville", "Norsup"]],
+      ["Vatican City", ["Vatican Hub Central"]],
+      ["Venezuela", ["Caracas", "Maracaibo", "Valencia"]],
+      ["Vietnam", ["Ho Chi Minh City", "Hanoi", "Da Nang"]],
+      ["Yemen", ["Sanaa", "Aden", "Taiz"]],
+      ["Zambia", ["Lusaka", "Kitwe", "Ndola"]],
+      ["Zimbabwe", ["Harare", "Bulawayo", "Mutare"]]
+    ];
+
+    // Map into structured 200-country object list
+    const COUNTRIES_200 = RAW_200_COUNTRIES.map(([name, cities], idx) => ({
+      id: idx + 1,
+      name,
+      cities
+    }));
+
+    // -------------------------------------------------------------
+    // 2. 8 CAR-WASHING SCENE SLIDES FOR HOMEPAGE HERO
+    // -------------------------------------------------------------
+    const HERO_SLIDES = [
+      {
+        badge: "Scene 01 / 08 • Active Snow Foam Bath",
+        title: "Ultra-Dense Snow Foam & Hydro-Jet Wash",
+        subtitle: "Zero-scratch pH-neutral snow foam encapsulates road grit before deionized spot-free rinsing across 200 countries.",
+        img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 02 / 08 • Magnet Nano-Ceramic Shield",
+        title: "Magnetic SiO2 Hydrophobic Mirror Armor",
+        subtitle: "Our flagship Magnet package bonds at the molecular level to repel water, UV rays, and highway dust for 12 months.",
+        img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 03 / 08 • High-Pressure Alloy & Brake Flush",
+        title: "Precision Rim & Caliper Decontamination",
+        subtitle: "Iron-dissolving mist and rotary hydro-nozzles restore forged alloys and brake calipers without acidic damage.",
+        img: "https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 04 / 08 • 180°C Interior Steam Sanitization",
+        title: "Hospital-Grade Dry Vapor Cabin Detailing",
+        subtitle: "Eliminate 99.9% of cabin bacteria, allergens, and odors while conditioning Nappa leather and Alcantara trim.",
+        img: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 05 / 08 • Hand Microfiber & Carnauba Glaze",
+        title: "Gold Royal Hand-Wax & Swirl-Free Polish",
+        subtitle: "Dual-bucket grit-guard washing paired with warm Brazilian Carnauba wax for deep liquid showroom gloss.",
+        img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 06 / 08 • 24/7 Touchless Laser Tunnel",
+        title: "3D Contour-Mapped Laser Wash Bays",
+        subtitle: "Smart ultrasonic sensors scan your vehicle profile in milliseconds for a contactless high-velocity wash.",
+        img: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 07 / 08 • Underbody Chassis & Salt Blast",
+        title: "360° Undercarriage Corrosion Defense",
+        subtitle: "High-angle chassis jets strip winter road salt, desert sand, and off-road mud from suspension and frame rails.",
+        img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85"
+      },
+      {
+        badge: "Scene 08 / 08 • Corporate & Multi-Car Fleet Wash",
+        title: "Rapid Multi-Vehicle Fleet & EV Care",
+        subtitle: "Dedicated high-voltage-safe EV detailing protocols and instant volume discounts for multi-car bookings.",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85"
+      }
+    ];
+
+    // -------------------------------------------------------------
+    // 3. 20 BLOG POSTS DATA
+    // -------------------------------------------------------------
+    const BLOG_POSTS = [
+      { id: 1, title: "Why pH-Neutral Snow Foam Prevents Clear-Coat Swirl Marks", category: "Hydro Tech", read: "4 min", date: "Dec 02, 2026", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80", excerpt: "Discover how thick alkaline-balanced foam lifts abrasive silica dust off paintwork before a mitt ever touches your car." },
+      { id: 2, title: "Magnet Ceramic Coating vs. Traditional Carnauba Wax", category: "Nano Coatings", read: "6 min", date: "Nov 28, 2026", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80", excerpt: "Comparing hydrophobic contact angles, thermal resistance, and longevity between our Gold Wax and Magnet SiO2 tiers." },
+      { id: 3, title: "Deionized RO Water: The Secret Behind Spot-Free Drying", category: "Hydro Tech", read: "3 min", date: "Nov 24, 2026", img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80", excerpt: "Hard water leaves calcium rings when evaporated. Learn how Wach Caro filters TDS down to 000 PPM across 200 countries." },
+      { id: 4, title: "How to Safely Detail Electric Vehicles & High-Voltage Bays", category: "EV Care", read: "5 min", date: "Nov 20, 2026", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80", excerpt: "Modern EVs feature sensitive radar arrays, flush door handles, and underfloor battery packs requiring specialized wash protocols." },
+      { id: 5, title: "180°C Dry-Vapor Steam: Chemical-Free Interior Hygiene", category: "Interior", read: "4 min", date: "Nov 17, 2026", img: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80", excerpt: "Why superheated dry steam sanitizes AC vents and perforated leather without soaking seat foam or electronics." },
+      { id: 6, title: "Clay Bar Decontamination Explained for Daily Drivers", category: "Paint Care", read: "5 min", date: "Nov 14, 2026", img: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80", excerpt: "Industrial fallout and rail dust embed into clear coat. Here is how fine-grade synthetic clay restores glass-smooth paint." },
+      { id: 7, title: "Protecting Alloy Wheels from Baked-On Metallic Brake Dust", category: "Wheels", read: "4 min", date: "Nov 10, 2026", img: "https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&w=800&q=80", excerpt: "Iron-chelating color-changing cleaners dissolve ferrous brake particles safely without etching satin or diamond-cut rims." },
+      { id: 8, title: "94% Closed-Loop Water Recycling Inside Wach Caro Hubs", category: "Sustainability", read: "5 min", date: "Nov 06, 2026", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80", excerpt: "Inside our bio-filtration and hydro-cyclone reclamation tanks that turn wash runoff back into crystal-clear rinse water." },
+      { id: 9, title: "Monsoon & Tropical Rain Paint Protection Checklist", category: "Seasonal", read: "4 min", date: "Nov 02, 2026", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80", excerpt: "Acidic rain and muddy road spray accelerate oxidation. Prepare your windshield and lower panels for heavy monsoon seasons." },
+      { id: 10, title: "Matte & Satin Paint Finishes: What You Must Never Use", category: "Paint Care", read: "5 min", date: "Oct 29, 2026", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80", excerpt: "Gloss enhancers and abrasive polishes ruin factory matte paint. Learn our dedicated flat-finish wash chemistry." },
+      { id: 11, title: "Two-Bucket Grit Guard Method vs. Automated Brush Tunnels", category: "Paint Care", read: "4 min", date: "Oct 25, 2026", img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80", excerpt: "Why traditional spinning nylon brushes cause spiderweb scratches and how Wach Caro prevents cross-contamination." },
+      { id: 12, title: "Restoring Cloudy Headlights with UV Ceramic Sealants", category: "Exterior", read: "3 min", date: "Oct 21, 2026", img: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80", excerpt: "Yellowed polycarbonate lenses cut night visibility by 40%. See our wet-sanding and UV ceramic restoration steps." },
+      { id: 13, title: "Alcantara & Suede Steering Wheel Deep Cleaning Guide", category: "Interior", read: "4 min", date: "Oct 18, 2026", img: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80", excerpt: "Bring matted microfiber steering wheels back to their original plush factory texture without harsh solvents." },
+      { id: 14, title: "Winter Road Salt & Underbody Rust Prevention", category: "Seasonal", read: "5 min", date: "Oct 14, 2026", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80", excerpt: "How magnesium chloride de-icers attack subframes and why bi-weekly underbody flushing doubles chassis lifespan." },
+      { id: 15, title: "How Magnetic Ion Bonding Works in Our Magnet Package", category: "Nano Coatings", read: "6 min", date: "Oct 10, 2026", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80", excerpt: "Positively charged nano-siloxane particles lock onto negatively charged clear coat for instant water beading." },
+      { id: 16, title: "Fleet Wash Economics: Saving 22% on Corporate Logistics", category: "Fleet", read: "5 min", date: "Oct 06, 2026", img: "https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&w=800&q=80", excerpt: "Clean delivery vans and executive fleets lower aerodynamic drag and boost brand trust across global cities." },
+      { id: 17, title: "Microfiber GSM Guide: Choosing the Right Towel Weight", category: "Tools", read: "4 min", date: "Oct 02, 2026", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80", excerpt: "From 300 GSM glass waffle weaves to 1,200 GSM twisted-loop drying towels—every fiber blend explained." },
+      { id: 18, title: "Engine Bay Detailing: Safe Degreasing for Modern Turbos", category: "Exterior", read: "4 min", date: "Sep 28, 2026", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80", excerpt: "Low-pressure misting and non-greasy antistatic dressing keep engine compartments cool and inspection-ready." },
+      { id: 19, title: "Ozone Shock Treatment for Stubborn Smoke & Pet Odors", category: "Interior", read: "4 min", date: "Sep 24, 2026", img: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80", excerpt: "How controlled O3 oxidation neutralizes odor-causing molecules trapped deep inside headliners and carpets." },
+      { id: 20, title: "Inside Wach Caro’s Expansion to 200 Countries in 2026", category: "Global News", read: "5 min", date: "Sep 19, 2026", img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80", excerpt: "From Dhaka to Tokyo, Zurich, and New York—how unified digital booking connects motorists worldwide." }
+    ];
+
+    // -------------------------------------------------------------
+    // 4. SERVICES, FAQ, TEAM, PORTFOLIO & SHOP DATA
+    // -------------------------------------------------------------
+    const SERVICES_LIST = [
+      { icon: "fa-cloud-rain", title: "Snow Foam Cannon Bath", desc: "Thick biodegradable foam blanket lifts abrasive dirt safely.", price: "$29" },
+      { icon: "fa-magnet", title: "Magnet SiO2 Nano Coat", desc: "12-month hydrophobic ceramic shield with mirror depth.", price: "$129" },
+      { icon: "fa-fire-flame-curved", title: "180°C Cabin Steam", desc: "Deep dry-vapor sanitization for leather, vents & carpets.", price: "$69" },
+      { icon: "fa-dharmachakra", title: "Alloy & Caliper Detox", desc: "pH-balanced iron remover & satin tire conditioning.", price: "$35" },
+      { icon: "fa-water", title: "Underbody Salt Flush", desc: "360° high-pressure chassis & suspension decontamination.", price: "$45" },
+      { icon: "fa-gem", title: "Clay Bar & Carnauba Wax", desc: "Removes bonded fallout and seals paint in warm wax.", price: "$69" },
+      { icon: "fa-gears", title: "Engine Bay Restoration", desc: "Safe low-pressure degrease & non-greasy satin finish.", price: "$55" },
+      { icon: "fa-truck-fast", title: "Multi-Car Fleet Express", desc: "Dedicated bay scheduling for 3 to 25+ corporate vehicles.", price: "10% Off" }
+    ];
+
+    const FAQ_ITEMS = [
+      { q: "What is the difference between Silver, Gold, and Magnet wash tiers?", a: "Silver ($29) covers exterior snow foam, deionized rinse, wheel wash, and interior vacuum. Gold ($69) adds full clay-bar decontamination, Brazilian Carnauba wax, and 180°C interior steam sanitization. Magnet ($129) is our flagship restoration including Magnetic SiO2 Ceramic coating, underbody chassis blast, and engine bay detailing." },
+      { q: "Can I book a car wash across all 200 countries on Wach Caro?", a: "Yes! Use the Country & City Hub Finder at the top of the page or in the Booking section to select any of our 200 supported countries and pick a local city hub with live bay availability." },
+      { q: "Do you offer discounts when booking multiple vehicles?", a: "Absolutely. Any booking of 3 or more vehicles automatically receives a 10% Multi-Car Fleet Discount calculated live in your booking summary." },
+      { q: "What happens if a hub is in Closed / Night Mode?", a: "During night maintenance hours, physical detailing bays close for RO filter sterilization, while online bookings remain open 24/7. Gold and Magnet members can also enter our 24/7 automated touchless laser tunnels using their QR Booking Pass." },
+      { q: "Is your Magnet Ceramic coating safe for matte paint and EVs?", a: "Yes. Our technicians adjust nozzle pressure and use matte-safe SiO2 sealants as well as high-voltage-insulated EV bay protocols." }
+    ];
+
+    const TEAM_MEMBERS = [
+      { name: "Aryan Chowdhury", role: "Global Director of Hydro Engineering", hub: "Dhaka & Singapore Hubs", cert: "IDA Master Detailer", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" },
+      { name: "Elena Rostova", role: "Lead Nano-Ceramic Chemist", hub: "Zurich & Munich Hubs", cert: "SiO2 Formulation Specialist", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" },
+      { name: "Kenji Takahashi", role: "Head of Paint Correction & Concours", hub: "Tokyo & Osaka Hubs", cert: "Rotary & Dual-Action Master", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" },
+      { name: "Marcus Vance", role: "Americas Fleet Operations Chief", hub: "New York & Miami Hubs", cert: "EV & Fleet Safety Lead", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    const PORTFOLIO_ITEMS = [
+      { title: "Porsche 911 GT3 — Magnet SiO2 Armor", cat: "Magnet Ceramic", city: "Zurich, Switzerland", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80", note: "2-stage machine polish + 12-month Magnet ceramic shield." },
+      { title: "Mercedes-AMG G63 — Off-Road Mud Detox", cat: "Off-Road Mud", city: "Dubai, UAE", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80", note: "360° underbody sand blast + full interior steam restoration." },
+      { title: "BMW M4 Competition — Gold Royal Glaze", cat: "Gold Detail", city: "Tokyo, Japan", img: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80", note: "Clay bar iron removal + Brazilian Carnauba mirror coat." },
+      { title: "Range Rover Autobiography — Cabin Steam", cat: "Gold Detail", city: "London, UK", img: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80", note: "180°C dry vapor leather sanitization & Alcantara revival." },
+      { title: "Audi RS e-tron GT — EV Hydro Shield", cat: "Magnet Ceramic", city: "Dhaka, Bangladesh", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80", note: "High-voltage safe EV wash + hydrophobic glass treatment." },
+      { title: "Ford Raptor R — Chassis & Alloy Revival", cat: "Off-Road Mud", city: "Austin, USA", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80", note: "High-pressure suspension flush + forged beadlock detox." }
+    ];
+
+    const SHOP_PRODUCTS = [
+      { id: 101, name: "Wach Caro Hyper Snow Foam (1L)", price: 24, tag: "Best Seller", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80" },
+      { id: 102, name: "Magnet SiO2 Ceramic Quick Spray", price: 39, tag: "Nano Tech", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80" },
+      { id: 103, name: "1200 GSM Twisted-Loop Drying Towel", price: 19, tag: "Zero Scratch", img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=600&q=80" },
+      { id: 104, name: "Iron-X Alloy Wheel Fallout Gel", price: 22, tag: "Rim Care", img: "https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&w=600&q=80" },
+      { id: 105, name: "Gold Carnauba Paste Wax Tin", price: 45, tag: "Showroom Gloss", img: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=600&q=80" },
+      { id: 106, name: "Interior Leather & Alcantara Mist", price: 21, tag: "pH Balanced", img: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80" },
+      { id: 107, name: "Synthetic Clay Mitt Decontaminator", price: 28, tag: "Reusable", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80" },
+      { id: 108, name: "Complete 8-Piece Master Wash Kit", price: 119, tag: "Save $35", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    // -------------------------------------------------------------
+    // 5. GLOBAL STATE
+    // -------------------------------------------------------------
+    let state = {
+      currentView: 'home',
+      selectedCountry: 'Bangladesh',
+      selectedCity: 'Dhaka',
+      modalTempCountry: 'Bangladesh',
+      currentSlide: 0,
+      slideAutoplay: true,
+      hubIsOpen: true,
+      themeIndex: 0,
+      blogCategory: 'All',
+      cart: [],
+      bookings: [
+        {
+          id: 'WC-8942',
+          country: 'Bangladesh',
+          city: 'Dhaka',
+          tier: 'Gold',
+          date: '2026-12-08',
+          time: '10:30 AM',
+          count: 1,
+          total: '$69.00',
+          customer: 'Demo Member'
+        }
+      ]
+    };
+
+    const THEMES = [
+      { id: 'hydro', label: 'Hydro Cyan Mode' },
+      { id: 'magnet', label: 'Magnet Nano Mode' },
+      { id: 'gold', label: 'Gold Wax Mode' },
+      { id: 'emerald', label: 'Eco-Wash Green Mode' }
+    ];
+
+    // -------------------------------------------------------------
+    // 6. INITIALIZATION ON WINDOW LOAD
+    // -------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroSlider();
+      spawnHeroBubbles();
+      populateCountryDropdowns();
+      selectLocation('Bangladesh', 'Dhaka', false);
+      renderFAQs();
+      renderServices();
+      renderBlogPosts();
+      renderTeam();
+      renderPortfolio('All');
+      renderShop();
+      setDefaultBookingDate();
+      updateBookingSummary();
+      updateCartCounters();
+
+      // Click Ripple Feedback anywhere on UI
+      document.addEventListener('click', (e) => {
+        const ripple = document.createElement('span');
+        ripple.className = 'click-ripple';
+        ripple.style.width = ripple.style.height = '60px';
+        ripple.style.left = `${e.clientX - 30}px`;
+        ripple.style.top = `${e.clientY - 30}px`;
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+      });
+    });
+
+    // -------------------------------------------------------------
+    // 7. NAVIGATION & ANIMATED INTERFACE SWITCHING
+    // -------------------------------------------------------------
+    function navigateTo(viewId) {
+      state.currentView = viewId;
+
+      // Trigger subtle hydro foam wipe transition on view change
+      triggerInterfaceAnimation(null, true);
+
+      // Hide all views, show target
+      document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('view-enter');
+      });
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        void target.offsetWidth; // trigger reflow
+        target.classList.add('view-enter');
+      }
+
+      // Highlight active Side Nav button
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.classList.add('bg-white/10', 'text-white');
+          btn.classList.remove('text-slate-300', 'text-slate-400');
+        } else {
+          btn.classList.remove('bg-white/10', 'text-white');
+        }
+      });
+
+      toggleSideNav(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSideNav(open) {
+      const sideNav = document.getElementById('sideNav');
+      const backdrop = document.getElementById('sideNavBackdrop');
+      if (open) {
+        sideNav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sideNav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function togglePagesSubmenu() {
+      const submenu = document.getElementById('pagesSubmenu');
+      const chevron = document.getElementById('pagesChevron');
+      submenu.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function switchInterfaceTheme(themeId, labelText) {
+      document.body.className = `theme-${themeId} antialiased selection:bg-cyan-500 selection:text-white`;
+      triggerInterfaceAnimation(labelText, false);
+      showToast(`Interface switched to ${labelText}`, 'fa-wand-magic-sparkles');
+    }
+
+    function cycleInterfaceAnimation() {
+      state.themeIndex = (state.themeIndex + 1) % THEMES.length;
+      const next = THEMES[state.themeIndex];
+      switchInterfaceTheme(next.id, next.label);
+    }
+
+    function triggerInterfaceAnimation(label, subtle = false) {
+      const overlay = document.getElementById('transitionOverlay');
+      const wave = document.getElementById('transitionWave');
+      const labelEl = document.getElementById('transitionLabel');
+
+      if (subtle) return; // Keep view switches snappy while full theme morph uses full wave
+
+      labelEl.textContent = label || 'Hydro Wash Mode';
+      overlay.classList.remove('hidden');
+      wave.classList.remove('animate-foam-wipe');
+      void wave.offsetWidth;
+      wave.classList.add('animate-foam-wipe');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 760);
+    }
+
+    // -------------------------------------------------------------
+    // 8. 8-IMAGE CAR WASH HERO SLIDER
+    // -------------------------------------------------------------
+    let slideInterval;
+
+    function initHeroSlider() {
+      const container = document.getElementById('heroSlidesContainer');
+      const dots = document.getElementById('heroDots');
+
+      container.innerHTML = HERO_SLIDES.map((s, idx) => `
+        <div id="hero-slide-${idx}" class="absolute inset-0 transition-opacity duration-700 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}">
+          <img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover ken-burns-active" />
+        </div>
+      `).join('');
+
+      dots.innerHTML = HERO_SLIDES.map((s, idx) => `
+        <button onclick="goToSlide(${idx})" id="hero-dot-${idx}" class="h-2.5 rounded-full transition-all ${idx === 0 ? 'w-9 accent-bg' : 'w-2.5 bg-white/40 hover:bg-white/70'}" title="Scene ${idx + 1}"></button>
+      `).join('');
+
+      startSlideTimer();
+    }
+
+    function goToSlide(index) {
+      state.currentSlide = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const slide = HERO_SLIDES[state.currentSlide];
+
+      HERO_SLIDES.forEach((_, idx) => {
+        const el = document.getElementById(`hero-slide-${idx}`);
+        const dot = document.getElementById(`hero-dot-${idx}`);
+        if (idx === state.currentSlide) {
+          el.classList.remove('opacity-0', 'z-0');
+          el.classList.add('opacity-100', 'z-10');
+          dot.className = 'h-2.5 w-9 rounded-full accent-bg transition-all';
+        } else {
+          el.classList.remove('opacity-100', 'z-10');
+          el.classList.add('opacity-0', 'z-0');
+          dot.className = 'h-2.5 w-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all';
+        }
+      });
+
+      document.getElementById('slideBadgeText').textContent = slide.badge;
+      document.getElementById('slideTitle').textContent = slide.title;
+      document.getElementById('slideSubtitle').textContent = slide.subtitle;
+    }
+
+    function nextSlide() { goToSlide(state.currentSlide + 1); }
+    function prevSlide() { goToSlide(state.currentSlide - 1); }
+
+    function startSlideTimer() {
+      clearInterval(slideInterval);
+      if (state.slideAutoplay) {
+        slideInterval = setInterval(nextSlide, 5500);
+      }
+    }
+
+    function toggleSlideAutoplay() {
+      state.slideAutoplay = !state.slideAutoplay;
+      const btn = document.getElementById('autoplayToggleBtn');
+      if (state.slideAutoplay) {
+        btn.innerHTML = `<i class="fa-solid fa-pause accent-text"></i><span>Auto</span>`;
+        startSlideTimer();
+      } else {
+        btn.innerHTML = `<i class="fa-solid fa-play accent-text"></i><span>Paused</span>`;
+        clearInterval(slideInterval);
+      }
+    }
+
+    function spawnHeroBubbles() {
+      const box = document.getElementById('heroBubbles');
+      for (let i = 0; i < 18; i++) {
+        const b = document.createElement('span');
+        b.className = 'foam-bubble';
+        const size = Math.random() * 18 + 6;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.bottom = `${Math.random() * 35}%`;
+        b.style.animationDuration = `${Math.random() * 5 + 4}s`;
+        b.style.animationDelay = `${Math.random() * 4}s`;
+        box.appendChild(b);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 9. 200-COUNTRY & CITY SEARCH ENGINE
+    // -------------------------------------------------------------
+    function populateCountryDropdowns() {
+      const homeSel = document.getElementById('homeCountrySelect');
+      const bookSel = document.getElementById('bookCountry');
+
+      const optionsHTML = COUNTRIES_200.map(c =>
+        `<option value="${c.name}">${c.id}. ${c.name} (${c.cities.length} Cities)</option>`
+      ).join('');
+
+      homeSel.innerHTML = optionsHTML;
+      bookSel.innerHTML = optionsHTML;
+    }
+
+    function handleHomeCountryChange() {
+      const countryName = document.getElementById('homeCountrySelect').value;
+      const countryObj = COUNTRIES_200.find(c => c.name === countryName) || COUNTRIES_200[0];
+      document.getElementById('homeCitySearchInput').value = '';
+      selectLocation(countryObj.name, countryObj.cities[0], true);
+    }
+
+    function filterHomeCities() {
+      const countryName = document.getElementById('homeCountrySelect').value;
+      const query = document.getElementById('homeCitySearchInput').value.toLowerCase().trim();
+      const countryObj = COUNTRIES_200.find(c => c.name === countryName) || COUNTRIES_200[0];
+
+      const filtered = countryObj.cities.filter(city => city.toLowerCase().includes(query));
+      renderHomeCityPills(countryObj.name, filtered);
+    }
+
+    function renderHomeCityPills(countryName, cities) {
+      const container = document.getElementById('homeCityPills');
+      document.getElementById('selectedCountryLabel').textContent = countryName;
+      document.getElementById('cityMatchCount').textContent = `${cities.length} ${cities.length === 1 ? 'City' : 'Cities'}`;
+
+      if (cities.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400">No matching city found in ${countryName}. Clear search to view all hubs.</span>`;
+        return;
+      }
+
+      container.innerHTML = cities.map(city => {
+        const active = city === state.selectedCity && countryName === state.selectedCountry;
+        return `
+          <button onclick="selectLocation('${countryName.replace(/'/g, "\\'")}', '${city.replace(/'/g, "\\'")}', true)"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${active ? 'accent-bg text-white shadow-md' : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'}">
+            <i class="fa-solid fa-location-dot ${active ? 'text-white' : 'accent-text'}"></i>
+            <span>${city}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLocation(countryName, cityName, notify = true) {
+      state.selectedCountry = countryName;
+      state.selectedCity = cityName;
+
+      // Update Header, Side Nav, Hero Button & Contact Hub
+      const label = `${cityName}, ${countryName}`;
+      document.getElementById('headerLocationText').querySelector('span').textContent = label;
+      document.getElementById('sideActiveLocation').textContent = label;
+      document.getElementById('heroBtnCity').textContent = cityName;
+      document.getElementById('contactActiveHub').textContent = `${cityName} Central Hydro Hub, ${countryName}`;
+
+      // Sync Home Country Select & City Pills
+      document.getElementById('homeCountrySelect').value = countryName;
+      const countryObj = COUNTRIES_200.find(c => c.name === countryName) || COUNTRIES_200[0];
+      renderHomeCityPills(countryName, countryObj.cities);
+
+      // Sync Booking Form Country & City
+      document.getElementById('bookCountry').value = countryName;
+      syncBookingCities(cityName);
+
+      if (notify) {
+        showToast(`Active Wash Hub set to ${cityName}, ${countryName}`, 'fa-location-dot');
+      }
+    }
+
+    // Location Modal Functions
+    function openLocationModal() {
+      state.modalTempCountry = state.selectedCountry;
+      document.getElementById('modalCountryFilter').value = '';
+      document.getElementById('modalCityFilter').value = '';
+      filterModalCountries();
+      renderModalCities();
+      const modal = document.getElementById('locationModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLocationModal() {
+      const modal = document.getElementById('locationModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function filterModalCountries() {
+      const q = document.getElementById('modalCountryFilter').value.toLowerCase().trim();
+      const list = document.getElementById('modalCountryList');
+      const matches = COUNTRIES_200.filter(c => c.name.toLowerCase().includes(q));
+
+      list.innerHTML = matches.map(c => `
+        <button onclick="selectModalCountry('${c.name.replace(/'/g, "\\'")}')"
+          class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition ${c.name === state.modalTempCountry ? 'accent-bg text-white' : 'bg-white/5 hover:bg-white/10 text-slate-300'}">
+          <span>${c.id}. ${c.name}</span>
+          <span class="opacity-75">${c.cities.length}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectModalCountry(countryName) {
+      state.modalTempCountry = countryName;
+      document.getElementById('modalCityFilter').value = '';
+      filterModalCountries();
+      renderModalCities();
+    }
+
+    function renderModalCities() {
+      const countryObj = COUNTRIES_200.find(c => c.name === state.modalTempCountry) || COUNTRIES_200[0];
+      document.getElementById('modalSelectedCountryName').textContent = countryObj.name;
+      const q = document.getElementById('modalCityFilter').value.toLowerCase().trim();
+      const cities = countryObj.cities.filter(city => city.toLowerCase().includes(q));
+
+      document.getElementById('modalCityList').innerHTML = cities.map(city => `
+        <button onclick="selectLocation('${countryObj.name.replace(/'/g, "\\'")}', '${city.replace(/'/g, "\\'")}', true); closeLocationModal();"
+          class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-white flex items-center justify-between transition">
+          <span><i class="fa-solid fa-car-wash accent-text mr-2"></i>${city}</span>
+          <span class="text-[10px] text-emerald-400 font-bold">OPEN</span>
+        </button>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------
+    // 10. OPEN / CLOSE HUB CONTROL & ACCORDIONS
+    // -------------------------------------------------------------
+    function setHubOpenState(isOpen) {
+      state.hubIsOpen = isOpen;
+      const btnOpen = document.getElementById('btnSetOpen');
+      const btnClosed = document.getElementById('btnSetClosed');
+      const sideBadge = document.getElementById('sideHubStatusBadge');
+      const sideBays = document.getElementById('sideHubBays');
+      const liveDot = document.getElementById('hubLiveDot');
+
+      if (isOpen) {
+        btnOpen.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition';
+        btnClosed.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/10 transition';
+        sideBadge.className = 'inline-flex items-center gap-1.5 text-emerald-400 font-semibold';
+        sideBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> OPEN NOW`;
+        sideBays.innerHTML = `<i class="fa-solid fa-gauge-high accent-text mr-1"></i> 6 Bays Free`;
+        liveDot.className = 'w-3 h-3 rounded-full bg-emerald-400';
+        showToast('Hub Facility set to OPEN (All 8 Bays Active)', 'fa-door-open');
+      } else {
+        btnClosed.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 text-white transition';
+        btnOpen.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/10 transition';
+        sideBadge.className = 'inline-flex items-center gap-1.5 text-rose-400 font-semibold';
+        sideBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> CLOSED (NIGHT)`;
+        sideBays.innerHTML = `<i class="fa-solid fa-moon text-rose-400 mr-1"></i> Laser Tunnel Only`;
+        liveDot.className = 'w-3 h-3 rounded-full bg-rose-500';
+        showToast('Hub Gate switched to CLOSED (Night Maintenance Mode)', 'fa-door-closed');
+      }
+    }
+
+    function toggleAccordion(panelId) {
+      const panel = document.getElementById(panelId);
+      const icon = document.getElementById(`icon-${panelId}`);
+      panel.classList.toggle('hidden');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    function renderFAQs() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <button onclick="toggleAccordion('faq-${idx}')" class="w-full px-5 py-4 flex items-center justify-between text-left gap-4">
+            <span class="font-bold text-white text-sm sm:text-base">${item.q}</span>
+            <i id="icon-faq-${idx}" class="fa-solid fa-chevron-down accent-text text-xs transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+          <div id="faq-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-5 text-sm text-slate-300 border-t border-white/5 pt-3.5 leading-relaxed">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------
+    // 11. BOOKING SYSTEM (TIME, CITY, COUNT, GOLD/SILVER/MAGNET)
+    // -------------------------------------------------------------
+    function setDefaultBookingDate() {
+      const dateInput = document.getElementById('bookDate');
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+    }
+
+    function syncBookingCities(preferredCity = null) {
+      const countryName = document.getElementById('bookCountry').value;
+      const countryObj = COUNTRIES_200.find(c => c.name === countryName) || COUNTRIES_200[0];
+      const citySel = document.getElementById('bookCity');
+
+      citySel.innerHTML = countryObj.cities.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (preferredCity && countryObj.cities.includes(preferredCity)) {
+        citySel.value = preferredCity;
+      }
+      updateBookingSummary();
+    }
+
+    function selectTierAndBook(tierName) {
+      navigateTo('booking');
+      const radio = document.querySelector(`input[name="washType"][value="${tierName}"]`);
+      if (radio) radio.checked = true;
+      updateBookingSummary();
+    }
+
+    function adjustVehicleCount(delta) {
+      const input = document.getElementById('bookCount');
+      let val = parseInt(input.value || '1', 10) + delta;
+      val = Math.max(1, Math.min(25, val));
+      input.value = val;
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const country = document.getElementById('bookCountry').value || state.selectedCountry;
+      const city = document.getElementById('bookCity').value || state.selectedCity;
+      const tierEl = document.querySelector('input[name="washType"]:checked');
+      const tier = tierEl ? tierEl.value : 'Gold';
+      const date = document.getElementById('bookDate').value || '2026-12-08';
+      const time = document.getElementById('bookTime').value || '10:30 AM';
+      const count = Math.max(1, parseInt(document.getElementById('bookCount').value || '1', 10));
+
+      const unitPrices = { Silver: 29, Gold: 69, Magnet: 129 };
+      const unit = unitPrices[tier] || 69;
+      const subtotal = unit * count;
+      const discount = count >= 3 ? subtotal * 0.10 : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('sumLocation').textContent = `${city}, ${country}`;
+      document.getElementById('sumTier').textContent = `${tier} ($${unit})`;
+      document.getElementById('sumDateTime').textContent = `${date} • ${time}`;
+      document.getElementById('sumCount').textContent = `${count} ${count === 1 ? 'Vehicle' : 'Vehicles'}`;
+
+      const discRow = document.getElementById('sumDiscountRow');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('sumDiscount').textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('sumTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function submitBookingForm(e) {
+      e.preventDefault();
+      const country = document.getElementById('bookCountry').value;
+      const city = document.getElementById('bookCity').value;
+      const tier = document.querySelector('input[name="washType"]:checked').value;
+      const date = document.getElementById('bookDate').value;
+      const time = document.getElementById('bookTime').value;
+      const count = parseInt(document.getElementById('bookCount').value, 10);
+      const customer = document.getElementById('bookName').value;
+      const total = document.getElementById('sumTotal').textContent;
+
+      const booking = {
+        id: 'WC-' + Math.floor(1000 + Math.random() * 9000),
+        country, city, tier, date, time, count, total, customer
+      };
+
+      state.bookings.unshift(booking);
+      document.getElementById('headerBookingsCount').textContent = state.bookings.length;
+      showToast(`Booking ${booking.id} confirmed for ${city} (${tier})!`, 'fa-circle-check');
+      openBookingsDrawer();
+    }
+
+    // -------------------------------------------------------------
+    // 12. RENDER SERVICES, 20 BLOG POSTS, TEAM, PORTFOLIO & SHOP
+    // -------------------------------------------------------------
+    function renderServices() {
+      document.getElementById('servicesGrid').innerHTML = SERVICES_LIST.map(s => `
+        <div class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-cyan-400/50 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl accent-bg flex items-center justify-center text-white text-lg mb-4 shadow-lg">
+              <i class="fa-solid ${s.icon}"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">${s.title}</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="font-display font-extrabold text-lg accent-text">${s.price}</span>
+            <button onclick="navigateTo('booking')" class="text-xs font-bold text-white hover:underline">Book <i class="fa-solid fa-arrow-right ml-1"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBlogPosts() {
+      const categories = ['All', ...new Set(BLOG_POSTS.map(p => p.category))];
+      document.getElementById('blogCategoryPills').innerHTML = categories.map(cat => `
+        <button onclick="setBlogCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${state.blogCategory === cat ? 'accent-bg text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      const q = (document.getElementById('blogSearchInput')?.value || '').toLowerCase().trim();
+      const filtered = BLOG_POSTS.filter(p => {
+        const matchCat = state.blogCategory === 'All' || p.category === state.blogCategory;
+        const matchText = p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById('blogGrid').innerHTML = filtered.map(post => `
+        <article onclick="openBlogModal(${post.id})" class="cursor-pointer glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400/50 transition group flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="${post.img}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur text-[10px] font-bold accent-text uppercase">
+                #${post.id} • ${post.category}
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="text-[11px] text-slate-400 mb-1.5">${post.date} • ${post.read} read</div>
+              <h3 class="font-display font-bold text-base text-white group-hover:text-cyan-300 transition line-clamp-2">${post.title}</h3>
+              <p class="text-xs text-slate-400 mt-2 line-clamp-3 leading-relaxed">${post.excerpt}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 text-xs font-bold accent-text flex items-center gap-1.5">
+            <span>Read Full Article</span>
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setBlogCategory(cat) {
+      state.blogCategory = cat;
+      renderBlogPosts();
+    }
+
+    function openBlogModal(postId) {
+      const post = BLOG_POSTS.find(p => p.id === postId);
+      if (!post) return;
+      document.getElementById('blogModalCategory').textContent = `Post #${post.id} • ${post.category}`;
+      document.getElementById('blogModalImg').src = post.img;
+      document.getElementById('blogModalTitle').textContent = post.title;
+      document.getElementById('blogModalMeta').textContent = `Published ${post.date} • ${post.read} read • Wach Caro Global Detailing Lab`;
+      document.getElementById('blogModalBody').innerHTML = `
+        <p>${post.excerpt}</p>
+        <p>At Wach Caro hubs across 200 countries, every wash follows strict telemetry-monitored water purity and surface tension metrics. Whether you choose our Silver Hydro Wash, Gold Royal Detail, or Magnet Nano-Shield, preserving factory clear coat depth is our primary engineering objective.</p>
+        <p>Book your next treatment in ${state.selectedCity}, ${state.selectedCountry} directly through our live bay scheduler.</p>
+      `;
+      const modal = document.getElementById('blogModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBlogModal() {
+      const modal = document.getElementById('blogModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderTeam() {
+      document.getElementById('teamGrid').innerHTML = TEAM_MEMBERS.map(m => `
+        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group">
+          <div class="h-60 overflow-hidden">
+            <img src="${m.img}" alt="${m.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <span class="text-[10px] font-bold uppercase tracking-wider accent-text">${m.cert}</span>
+            <h3 class="font-display font-bold text-lg text-white mt-1">${m.name}</h3>
+            <p class="text-xs text-slate-300 mt-0.5">${m.role}</p>
+            <div class="text-xs text-slate-400 mt-3 pt-3 border-t border-white/10">
+              <i class="fa-solid fa-location-dot accent-text mr-1"></i> ${m.hub}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPortfolio(filterCat) {
+      const items = filterCat === 'All' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.cat === filterCat);
+      document.getElementById('portfolioGrid').innerHTML = items.map(item => `
+        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group">
+          <div class="relative h-56 overflow-hidden">
+            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full accent-bg text-white text-[11px] font-bold">${item.cat}</span>
+          </div>
+          <div class="p-5">
+            <div class="text-xs text-slate-400 mb-1"><i class="fa-solid fa-location-dot accent-text mr-1"></i>${item.city}</div>
+            <h3 class="font-display font-bold text-lg text-white">${item.title}</h3>
+            <p class="text-xs text-slate-300 mt-2">${item.note}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPortfolio(cat) {
+      document.querySelectorAll('.port-filter').forEach(btn => {
+        if (btn.textContent.includes(cat) || (cat === 'All' && btn.textContent.includes('All'))) {
+          btn.className = 'port-filter px-4 py-2 rounded-xl text-xs font-bold accent-bg text-white';
+        } else {
+          btn.className = 'port-filter px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10';
+        }
+      });
+      renderPortfolio(cat);
+    }
+
+    // -------------------------------------------------------------
+    // 13. SHOPPING CART & BOOKINGS DRAWER
+    // -------------------------------------------------------------
+    function renderShop() {
+      document.getElementById('shopGrid').innerHTML = SHOP_PRODUCTS.map(prod => `
+        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 flex flex-col justify-between group">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 text-[10px] font-bold accent-text uppercase">${prod.tag}</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-base text-white">${prod.name}</h3>
+              <div class="font-display font-extrabold text-xl accent-text mt-2">$${prod.price}.00</div>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="addToCart(${prod.id})" class="w-full py-2.5 rounded-xl accent-bg text-white text-xs font-bold shadow hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cart-plus"></i>
+              <span>Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(productId) {
+      const prod = SHOP_PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...prod, qty: 1 });
+      }
+      updateCartCounters();
+      showToast(`Added "${prod.name}" to cart`, 'fa-bag-shopping');
+    }
+
+    function updateCartCounters() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('headerCartCount').textContent = totalQty;
+      document.getElementById('sideCartBadge').textContent = totalQty;
+      const shopBadge = document.getElementById('shopPageCartCount');
+      if (shopBadge) shopBadge.textContent = totalQty;
+    }
+
+    function openCartDrawer() {
+      document.getElementById('rightDrawerTitle').textContent = 'Wach Caro Shop Cart';
+      renderCartDrawerContent();
+      document.getElementById('rightDrawer').classList.remove('translate-x-full');
+    }
+
+    function renderCartDrawerContent() {
+      const body = document.getElementById('rightDrawerBody');
+      const footer = document.getElementById('rightDrawerFooter');
+
+      if (state.cart.length === 0) {
+        body.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Your cart is empty. Explore detailing products in the Shop!</div>`;
+        footer.innerHTML = `<button onclick="closeRightDrawer(); navigateTo('shop');" class="w-full py-3 rounded-2xl accent-bg text-white font-bold text-sm">Browse Shop</button>`;
+        return;
+      }
+
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      body.innerHTML = state.cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-xs text-white">${item.name}</div>
+            <div class="text-xs accent-text font-semibold mt-0.5">$${item.price} × ${item.qty}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 text-white text-xs font-bold">-</button>
+            <button onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white/10 text-white text-xs font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      footer.innerHTML = `
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-sm text-slate-300">Subtotal</span>
+          <span class="font-display font-extrabold text-2xl accent-text">$${subtotal.toFixed(2)}</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full py-3.5 rounded-2xl accent-bg text-white font-bold text-sm shadow-lg">Checkout Order</button>
+      `;
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = state.cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateCartCounters();
+      renderCartDrawerContent();
+    }
+
+    function checkoutCart() {
+      state.cart = [];
+      updateCartCounters();
+      closeRightDrawer();
+      showToast('Shop order placed! Express shipping to your selected city hub.', 'fa-circle-check');
+    }
+
+    function openBookingsDrawer() {
+      document.getElementById('rightDrawerTitle').textContent = `My Wash Passes (${state.bookings.length})`;
+      const body = document.getElementById('rightDrawerBody');
+      const footer = document.getElementById('rightDrawerFooter');
+
+      body.innerHTML = state.bookings.map(b => `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold accent-text">${b.id} • ${b.tier} Tier</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">CONFIRMED</span>
+          </div>
+          <div class="font-bold text-sm text-white">${b.city}, ${b.country}</div>
+          <div class="text-xs text-slate-400">${b.date} at ${b.time} • ${b.count} Vehicle(s)</div>
+          <div class="pt-2 border-t border-white/10 flex justify-between text-xs">
+            <span class="text-slate-400">Pass Holder: ${b.customer}</span>
+            <span class="font-bold text-white">${b.total}</span>
+          </div>
+        </div>
+      `).join('');
+
+      footer.innerHTML = `<button onclick="closeRightDrawer(); navigateTo('booking');" class="w-full py-3 rounded-2xl accent-bg text-white font-bold text-sm">+ Book Another Wash</button>`;
+      document.getElementById('rightDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeRightDrawer() {
+      document.getElementById('rightDrawer').classList.add('translate-x-full');
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message received! A Wach Caro regional director will reply shortly.', 'fa-paper-plane');
+    }
+
+    // -------------------------------------------------------------
+    // 14. TOAST NOTIFICATION HELPER
+    // -------------------------------------------------------------
+    function showToast(message, icon = 'fa-droplet') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'glass-panel border border-white/15 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs sm:text-sm text-white pointer-events-auto view-enter';
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-xl accent-bg flex items-center justify-center text-white shrink-0">
+          <i class="fa-solid ${icon}"></i>
+        </div>
+        <span class="font-medium">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
